@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NURSE PHLEBITIS ASSESSMENT</title>
+<style>
+:root{--bg:#f2f8fb;--card:#fff;--tx:#17323f;--mu:#5d7684;--pr:#1478a8;--mint:#2bb99a;--bd:#d6e4ea;--g0:#9aa7ae;--blue:#4aa3e0;--green:#2fb56a;--yel:#f2c418;--ora:#f28a1f;--red:#d93a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c24;--card:#172b36;--tx:#e6f1f6;--mu:#8fa9b6;--bd:#2a4350}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Sarabun","Noto Sans Thai",system-ui,sans-serif}
+header{background:linear-gradient(120deg,var(--pr),var(--mint));color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:20px;letter-spacing:.5px}header p{margin:2px 0 0;font-size:13px;opacity:.95}
+.who{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;font-size:13px}
+nav{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap}nav a{white-space:nowrap;padding:8px 12px;border-radius:8px;background:var(--mint);color:#fff;text-decoration:none;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:12px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{border:1px solid var(--bd);background:var(--card);padding:8px 12px;border-radius:8px;cursor:pointer}
+button.on,button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button.d{color:var(--red)}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.cards .card{margin:0}.num{font-size:28px;font-weight:700;color:var(--pr)}.mu{color:var(--mu);font-size:13px}
+.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.bed{border:0;border-radius:10px;padding:10px 4px;color:#fff;font-weight:700;text-align:center;line-height:1.2}
+.bed small{display:block;font-weight:400;font-size:11px}
+.s0{background:var(--g0)}.s1{background:var(--blue)}.s2{background:var(--green)}.s3{background:var(--yel);color:#2b2200}.s4{background:var(--ora)}.s5{background:var(--red)}.s6{background:#9b1c1c}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:8px 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 12px}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0}.chk input{width:auto}
+.crit label{display:flex;gap:8px;align-items:flex-start;color:var(--tx);font-size:14px;padding:8px;border:1px solid var(--bd);border-radius:8px;margin:6px 0}.crit input{width:auto;margin-top:4px}
+.res{border-left:8px solid var(--mint);padding-left:12px}.warn{background:#fff3cd;color:#5c4400;border:1px solid #f0d36b;border-radius:8px;padding:10px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:left}
+.sc{overflow-x:auto}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}svg{max-width:100%}
+.hide{display:none}#toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#17323f;color:#fff;padding:12px;border-radius:10px;z-index:20;display:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto;width:auto}
+@media print{nav,header .who,.noprint{display:none}}
+</style></head><body>
+<header><h1>NURSE PHLEBITIS ASSESSMENT</h1><p>ระบบประเมินและเฝ้าระวังภาวะ Phlebitis รายเตียง (37 เตียง)</p>
+<div class="who">พยาบาลผู้ใช้งาน: <input id="nid" placeholder="ชื่อ/รหัสพยาบาล" style="width:170px"><a id="sheetbtn2" class="hide" target="_blank" rel="noopener" style="background:#fff;color:#1478a8;padding:6px 12px;border-radius:8px;font-weight:700;text-decoration:none">📊 ดูผลสรุปใน Google Sheets</a> <span id="sync"></span> <span id="who2">⚠ ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น (ไม่ซิงค์ระหว่างเครื่อง)</span></div></header>
+<nav><button data-v="home" class="on">เตียง</button><button data-v="dash">สรุปหอผู้ป่วย</button><button data-v="rep">รายงาน</button><button data-v="cfg">เกณฑ์/แนวทาง</button><a id="sheetbtn" class="hide" target="_blank" rel="noopener">📊 เปิด Google Sheets</a></nav>
+<main id="app"><noscript><div class="card warn">มุมมองนี้ปิดการทำงานของสคริปต์ จึงใช้งานระบบไม่ได้ กรุณาเปิดไฟล์ phlebitis.html ด้วย Safari/Chrome โดยตรง</div></noscript><div class="card">กำลังโหลด…</div></main>
+<script>
+// ---- เกณฑ์: ล็อกตามแบบประเมิน "การประเมิน Phlebitis ทุกระดับ" (INS 2016) ที่หน่วยงานใช้ ----
+const Q=[["pain","ปวด",[["ไม่ปวด",0],["ปวดบริเวณที่ใส่ IV",1],["ปวดมาก",3],["ปวดรุนแรงมาก",4]]],["red","รอยแดง",[["ไม่มีรอยแดง",0],["แดง < 2.5 ซม.",1],["แดง 2.5–5 ซม.",2],["แดง > 5 ซม.",3],["แดงลามเป็นแนวยาว",4]]],["swell","บวม",[["ไม่บวม",0],["บวม",2],["บวมมาก",3]]],["cord","คลำเส้นเลือด",[["คลำไม่พบเส้นแข็ง",0],["คลำได้เส้นแข็ง",2],["คลำได้เส้นแข็งยาว",4]]]];
+const Qc=[["streak","มีเส้นเลือดอักเสบเป็นเส้น",3],["pus","มีหนอง",4],["fever","มีไข้",4]];
+const GR=[{n:"ไม่พบอาการ",d:"ไม่มีอาการใดๆ ผิวหนังปกติ",a:["เฝ้าระวัง และประเมินซ้ำอย่างน้อยทุก 4 ชม."]},
+{n:"เล็กน้อย",d:"ปวดบริเวณที่ใส่ IV มีรอยแดง < 2.5 ซม. อาจมี/ไม่มีบวม คลำไม่พบเส้นแข็ง",a:["ติดตามอาการอย่างใกล้ชิด","ประเมินซ้ำทุก 1–2 ชม.","พิจารณาเปลี่ยนตำแหน่ง IV"]},
+{n:"ปานกลาง",d:"ปวดบริเวณที่ใส่ IV มีรอยแดง 2.5–5 ซม. บวม คลำได้เส้นแข็ง",a:["เปลี่ยนตำแหน่ง IV ทันที","ติดตามอาการต่อเนื่อง และบันทึกผล"]},
+{n:"รุนแรง",d:"ปวดมาก มีรอยแดง > 5 ซม. บวมมาก คลำได้เส้นแข็ง อาจมีเส้นเลือดอักเสบเป็นเส้น",a:["หยุดการให้สารน้ำ/ยา","เปลี่ยนตำแหน่ง IV ทันที","รายงานแพทย์","พิจารณาการรักษาตามแผนการรักษา"]},
+{n:"รุนแรงมาก",d:"ปวดรุนแรงมาก รอยแดงลามเป็นแนวยาว บวมมาก คลำได้เส้นแข็งยาว อาจมีหนอง/ไข้",a:["หยุดการให้สารน้ำ/ยา","เปลี่ยนตำแหน่ง IV ทันที","รายงานแพทย์ด่วน","อาจต้องได้รับยาปฏิชีวนะหรือการรักษาอื่นๆ"]}];
+const PRAC=["ประเมินตำแหน่งที่ใส่ IV อย่างน้อยทุก 4 ชั่วโมง","ล้างมือก่อนและหลังการประเมินทุกครั้ง","ยึดสายให้มั่นคง ไม่ดึงรั้ง","เลือกขนาดสายและตำแหน่งที่เหมาะสม","ให้สารน้ำ/ยาที่เหมาะสมกับเส้นเลือด","ให้ความรู้ผู้ป่วยให้แจ้งเมื่อมีอาการปวด/แสบ/บวม/แดง"];
+// คำนวณ: ระดับ = ระดับสูงสุดที่อาการใดอาการหนึ่งเข้าเกณฑ์ตามตารางในแบบประเมิน
+function calc(x){const it=[];Q.forEach(q=>{const o=q[2][x[q[0]]||0];if(o[1])it.push([o[1],o[0]])});Qc.forEach(q=>x[q[0]]&&it.push([q[2],q[1]]));const g=Math.max(0,...it.map(i=>i[0]));return{g,why:it.filter(i=>i[0]==g).map(i=>i[1])}}
+const sxTxt=a=>{const x=a.sx||{};return Q.map(q=>q[2][x[q[0]]||0]).filter(o=>o[1]).map(o=>o[0]).concat(Qc.filter(q=>x[q[0]]).map(q=>q[1])).join("; ")};
+const SITES=["หลังมือ","แขนท่อนล่าง","ข้อพับแขน","อื่น ๆ"];
+const LVN={0:"ไม่มี IV",1:"มี IV ยังไม่ประเมิน",2:"Grade 0 ไม่พบอาการ",3:"Grade 1 เล็กน้อย",4:"Grade 2 ปานกลาง",5:"Grade 3 รุนแรง",6:"Grade 4 รุนแรงมาก"};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let dirty=false,done=null,db,dl,A=[],B={},C={scale:"",certified:false,certBy:"",actions:{}},view="home",bed=null,editId=null,rng={f:"",t:""};
+const say=t=>{let d=$("#toast");if(!d){d=document.createElement("div");d.id="toast";document.body.appendChild(d)}d.textContent=t;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(()=>d.style.display="none",5000)};
+const doneCard=()=>{if(!done||done.bed!=bed)return"";const g=done.g;return`<div class="card res s${g+2}" style="color:#fff;border:0"><div class="num" style="color:#fff">บันทึกเตียง ${bed} แล้ว: ${g==0?"ไม่พบ Phlebitis (Grade 0)":"พบ Phlebitis Grade "+g+" — "+GR[g].n}</div><div>${done.t}</div><div>การพยาบาล: ${GR[g].a.join(" / ")}</div></div>`};
+const today=()=>{const d=new Date();return d.toLocaleDateString("sv")},nowT=()=>new Date().toTimeString().slice(0,5);
+const lvl=a=>a.grade+2;
+const bedList=()=>Array.from({length:37},(_,i)=>i+1);
+const inR=a=>(!rng.f||a.date>=rng.f)&&(!rng.t||a.date<=rng.t);
+const last=n=>A.filter(a=>a.bed==n&&inR(a)).sort((x,y)=>x.ts-y.ts).pop();
+const stat=n=>{if(!B[n]?.iv)return 0;const a=A.filter(a=>a.bed==n).sort((x,y)=>x.ts-y.ts).pop();return a?lvl(a):1};
+const API_URL="https://script.google.com/macros/s/AKfycbxW5RjgEzB120VP85FqLXgIuX1yr_Xxa4A9JGntgBZa9a4WEjp0MB2v1twMGYSksJ7oVQ/exec"; // URL ของ Apps Script (ฝังไว้แล้ว ไม่ต้องกรอกในแต่ละเครื่อง)
+const mem={};const ST={ok:(()=>{try{localStorage.setItem("phl:t","1");localStorage.removeItem("phl:t");return true}catch(e){return false}})(),get(k){try{if(this.ok)return localStorage.getItem(k)}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{if(this.ok)localStorage.setItem(k,v)}catch(e){}}};
+const SHEET_URL=""; // ใส่ลิงก์ Google Sheet ที่นี่ จะแสดงปุ่มเสมอ (ถ้าเว้นว่าง ระบบจะรับลิงก์จาก Apps Script)
+const showSheet=()=>{const u=SHEET_URL||ST.get("sheet");if(u&&/^https:\/\/docs\.google\.com\//.test(u))["sheetbtn","sheetbtn2"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=u;a.classList.remove("hide")}})};
+const LS=c=>{try{return JSON.parse(ST.get("phl:"+c)||"{}")}catch(e){return{}}};
+function mkdb(){
+ const subs={},cache={assess:LS("assess"),beds:LS("beds")},url=()=>API_URL||ST.get("api")||"";
+ const snap=c=>({docs:Object.keys(cache[c]).map(id=>({id,data:()=>cache[c][id]}))}),emit=c=>(subs[c]||[]).forEach(f=>f(snap(c)));
+ const persist=c=>ST.set("phl:"+c,JSON.stringify(cache[c])),stat=t=>{const e=document.getElementById("sync");if(e)e.textContent=t};
+ let pend=0;
+ const post=async m=>{const u=url();if(!u)return;pend++;try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(m)});const j=await r.json();if(!j.ok)throw 0;stat("● ซิงค์แล้ว "+nowT())}catch(e){stat("⚠ ส่งข้อมูลขึ้นระบบกลางไม่สำเร็จ")}finally{pend--}};
+ const pull=async()=>{const u=url();if(!u){stat("");return}if(pend)return;try{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now());const d=await r.json();if(d.sheetUrl){ST.set("sheet",d.sheetUrl);showSheet()}if(pend)return;["assess","beds"].forEach(c=>{if(JSON.stringify(d[c]||{})!==JSON.stringify(cache[c])){cache[c]=d[c]||{};persist(c);emit(c)}});stat("● ซิงค์แล้ว "+nowT())}catch(e){stat("⚠ เชื่อมต่อระบบกลางไม่ได้ (ใช้ข้อมูลในเครื่อง)")}};
+ setInterval(pull,8000);setTimeout(pull,300);
+ return{pull,emitAll:()=>{emit("assess");emit("beds")},collection:c=>({onSnapshot:f=>{(subs[c]=subs[c]||[]).push(f);f(snap(c))}}),doc:p=>{const[c,id]=p.split("/");return{
+  set:async d=>{cache[c][id]=d;persist(c);emit(c);post({op:"set",c,id,data:d})},
+  del:async()=>{delete cache[c][id];persist(c);emit(c);post({op:"del",c,id})}}}}}
+async function init(){
+ $("#nid").value=ST.get("nid")||"";$("#nid").onchange=e=>{try{ST.set("nid",e.target.value)}catch(_){}};
+ db=mkdb();showSheet();if(!ST.ok)$("#who2").textContent="⚠ เครื่อง/แอปนี้ไม่อนุญาตเก็บข้อมูลถาวร ข้อมูลจะหายเมื่อปิดหน้านี้ ให้เปิดด้วย Safari/Chrome หรือกดสำรองข้อมูลบ่อย ๆ"
+ if(!db){$("#app").innerHTML='<div class="card warn">เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล (อาจอยู่ในโหมดส่วนตัว) กรุณาเปิดในโหมดปกติ</div>';return}
+ db.collection("assess").onSnapshot(s=>{A=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
+ db.collection("beds").onSnapshot(s=>{B={};s.docs.forEach(d=>B[d.id]=d.data());draw()});
+ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{view=b.dataset.v;bed=null;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));draw()});
+}
+function draw(){const m=$("#app");if(!db)return;if(bed){if(dirty)return;return form(m)}({home,dash,rep,cfg})[view](m)}
+function home(m){
+ const iv=bedList().filter(n=>B[n]?.iv).length;
+ m.innerHTML=`<div class="card"><b>เลือกเตียงเพื่อประเมิน</b><div class="lg">${[0,1,2,3,4,5,6].map(i=>`<span><i class="s${i}"></i>${LVN[i]}</span>`).join("")}</div>
+ <div class="mu">สีเป็นเพียงสัญลักษณ์ช่วยติดตาม ไม่ใช้แทนเกณฑ์การประเมินทางคลินิก</div></div>
+ ${sum(bedList(),A.filter(inR))}<div class="card"><div class="beds">${bedList().map(n=>{const s=stat(n),c=A.filter(a=>a.bed==n).length;return`<button class="bed s${s}" data-b="${n}">${n}<small>${c?c+" ครั้ง":B[n]?.iv?"มี IV":""}</small></button>`}).join("")}</div></div>`;
+ m.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{bed=+b.dataset.b;editId=null;done=null;dirty=false;draw()});
+}
+function sum(beds,L){
+ const iv=beds.filter(n=>B[n]?.iv).length,as=beds.filter(n=>B[n]?.iv&&A.some(a=>a.bed==n)).length;
+ const ph=beds.filter(n=>{const a=A.filter(a=>a.bed==n).sort((x,y)=>x.ts-y.ts).pop();return B[n]?.iv&&a&&a.grade>=1}).length;
+ return`<div class="cards" style="margin-bottom:10px">${[["เตียงทั้งหมด",37],["ผู้ป่วยที่มี IV",iv],["ประเมินแล้ว",as],["ยังไม่ได้ประเมิน",iv-as],["พบ Phlebitis",ph],["ไม่พบ Phlebitis",as-ph]].map(x=>`<div class="card"><div class="mu">${x[0]}</div><div class="num">${x[1]}</div></div>`).join("")}</div>`}
+function form(m){
+ const e=A.find(a=>a.id==editId)||{},bd=B[bed]||{},hist=A.filter(a=>a.bed==bed).sort((x,y)=>x.ts-y.ts),x0=e.sx||{};
+ m.innerHTML=`${doneCard()}<div class="card"><div class="row"><button id="bk">← กลับ</button><b style="font-size:18px">เตียง ${bed}</b><span class="mu">เกณฑ์: INS 2016 (ตามแบบประเมินของหน่วยงาน)</span></div>
+ <div class="chk"><input type="checkbox" id="iv" ${bd.iv?"checked":""}><label style="margin:0">ผู้ป่วยเตียงนี้มี IV</label></div></div>
+ <div class="card ${bd.iv?"":"hide"}" id="fm"><div class="grid">
+ <div><label>รหัสผู้ป่วย (ห้ามใส่ชื่อ-นามสกุล/HN เต็ม)</label><input id="pid" value="${esc(e.pid??bd.pid)}"></div>
+ <div><label>วันที่ประเมิน</label><input type="date" id="dt" value="${e.date||today()}"></div>
+ <div><label>เวลา</label><input type="time" id="tm" value="${e.time||nowT()}"></div>
+ <div><label>วันที่เริ่มใส่ IV</label><input type="date" id="st" value="${e.start||bd.start||""}"></div>
+ <div><label>ตำแหน่งที่แทงเข็ม</label><select id="site">${SITES.map(s=>`<option ${(e.site||bd.site)==s?"selected":""}>${s}</option>`).join("")}</select></div>
+ <div><label>สารน้ำ/ยาที่ให้</label><input id="fl" value="${esc(e.fluid)}"></div>
+ <div><label>พยาบาลผู้ประเมิน</label><input id="nn" value="${esc(e.nurse||$("#nid").value)}"></div></div>
+ <label><b>เลือกอาการที่ตรวจพบ</b></label><div class="grid">${Q.map(q=>`<div><label>${q[1]}</label><select class="qs" data-k="${q[0]}">${q[2].map((o,i)=>`<option value="${i}" ${(x0[q[0]]||0)==i?"selected":""}>${o[0]}</option>`).join("")}</select></div>`).join("")}</div>
+ ${Qc.map(q=>`<div class="chk"><input type="checkbox" class="qc" data-k="${q[0]}" ${x0[q[0]]?"checked":""}><span>${q[1]}</span></div>`).join("")}
+ <label>บันทึกเพิ่มเติม/หมายเหตุ</label><textarea id="nt" rows="2">${esc(e.note)}</textarea>
+ <div id="pv"></div>
+ <label>ปรับระดับเอง (กรณีประเมินทางคลินิกต่างจากที่ระบบคำนวณ ต้องระบุเหตุผลในหมายเหตุ)</label><select id="ov"><option value="">ใช้ตามที่ระบบคำนวณ</option>${[0,1,2,3,4].map(g=>`<option value="${g}" ${e.ov&&e.grade===g?"selected":""}>Grade ${g}</option>`).join("")}</select><br><br>
+ <div id="cf"></div><div class="row"><button class="p" id="sv">${editId?"บันทึกการแก้ไข":"ยืนยันและบันทึกการประเมิน"}</button>${editId?'<button id="cn">ยกเลิกแก้ไข</button>':""}</div></div>
+ <div class="card"><b>ประวัติและแนวโน้มเตียง ${bed}</b>${hist.length?trend(hist):'<p class="mu">ยังไม่มีประวัติ</p>'}
+ <div class="sc"><table><tr><th>ครั้ง</th><th>วันที่-เวลา</th><th>ระดับ</th><th>ผู้ประเมิน</th><th></th></tr>${hist.map((a,i)=>`<tr><td>${i+1}</td><td>${a.date} ${a.time}</td><td>Grade ${a.grade}${a.ov?" (ปรับเอง)":""}</td><td>${esc(a.nurse)}</td><td><button data-e="${a.id}">แก้ไข</button> <button class="d" data-x="${a.id}">ลบ</button></td></tr>`).join("")}</table></div>${hist.length||bd.iv?'<br><button class="d" id="clr">ล้างข้อมูลเตียงนี้ทั้งหมด (ผู้ป่วยใหม่)</button><div id="clc"></div>':""}</div>`;
+ $("#bk").onclick=()=>{bed=null;done=null;dirty=false;draw()};m.oninput=m.onchange=ev=>{if(ev.target.id!="iv")dirty=true};
+ $("#iv").onchange=async ev=>{await db.doc("beds/"+bed).set({...bd,iv:ev.target.checked})};
+ m.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{editId=b.dataset.e;done=null;dirty=false;draw();scrollTo(0,0)});
+ m.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const td=b.parentNode,id=b.dataset.x;td.innerHTML='<button class="d" id="y1">ยืนยันลบ</button> <button id="n1">ยกเลิก</button>';$("#y1").onclick=async()=>{await db.doc("assess/"+id).del();if(editId==id)editId=null;dirty=false;done=null;draw();say("ลบรายการแล้ว")};$("#n1").onclick=()=>{dirty=false;draw()}});
+ if($("#clr"))$("#clr").onclick=()=>{$("#clc").innerHTML='<div class="warn">ลบประวัติการประเมินและข้อมูล IV ของเตียง '+bed+' ทั้งหมด? ย้อนกลับไม่ได้<div class="row" style="margin-top:8px"><button class="d" id="y2">ยืนยันลบทั้งหมด</button><button id="n2">ยกเลิก</button></div></div>';$("#n2").onclick=()=>$("#clc").innerHTML="";$("#y2").onclick=async()=>{for(const a of hist)await db.doc("assess/"+a.id).del();await db.doc("beds/"+bed).del();editId=null;dirty=false;done=null;draw();say("ล้างข้อมูลเตียง "+bed+" แล้ว")}};
+ if(!bd.iv)return;
+ if($("#cn"))$("#cn").onclick=()=>{editId=null;dirty=false;draw()};
+ const gx=()=>{const x={};document.querySelectorAll(".qs").forEach(q=>x[q.dataset.k]=+q.value);document.querySelectorAll(".qc").forEach(q=>x[q.dataset.k]=q.checked);return x};
+ const fin=()=>{const r=calc(gx()),o=$("#ov").value;return{r,g:o===""?r.g:+o,ov:o!==""&&+o!==r.g}};
+ const pv=()=>{const f=fin(),G=GR[f.g],x=gx(),alert1=x.pain==3||x.pus||x.fever||x.streak||x.red==4;
+  $("#pv").innerHTML=`<div class="card res s${f.g+2}" style="color:#fff;border:0"><div class="num" style="color:#fff">Grade ${f.g} — ${G.n}</div><div>${f.ov?"ปรับโดยพยาบาล (ระบบคำนวณได้ Grade "+f.r.g+")":"ระบบคำนวณจาก: "+(f.r.why.join(", ")||"ไม่พบอาการ")}</div></div>
+  <div class="card"><b>ลักษณะอาการ:</b> ${G.d}<br><b>การพยาบาล/การจัดการ:</b><ul>${G.a.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+  ${f.g>0?'<div class="warn">พบอาการผิดปกติ — ประเมินและดำเนินการตามแนวทางของโรงพยาบาลทันที</div>':""}
+  ${alert1?'<div class="warn" style="background:#fde2e2;color:#7a1212;border-color:#e59a9a">พบอาการที่ต้องรายงานแพทย์ทันที (ปวดรุนแรง / มีหนอง / ไข้ / เส้นเลือดอักเสบลามเป็นแนวหรืออาการแย่ลง)</div>':""}
+  <details><summary>แนวทางการปฏิบัติทั่วไป</summary><ul>${PRAC.map(t=>`<li>${t}</li>`).join("")}</ul></details>`};
+ m.querySelectorAll(".qs,.qc,#ov").forEach(x=>x.onchange=pv);pv();
+ $("#sv").onclick=async()=>{const f=fin();if(!$("#nn").value||!$("#pid").value||!$("#st").value)return say("กรุณากรอกรหัสผู้ป่วย วันที่เริ่มใส่ IV และผู้ประเมิน");
+  if(f.ov&&!$("#nt").value.trim())return say("การปรับระดับเอง ต้องระบุเหตุผลในหมายเหตุ");
+  const go=async()=>{try{
+  const id=editId||"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const o={bed,pid:$("#pid").value,date:$("#dt").value,time:$("#tm").value,start:$("#st").value,site:$("#site").value,fluid:$("#fl").value,nurse:$("#nn").value,scale:"INS",grade:f.g,calc:f.r.g,ov:f.ov,sx:gx(),note:$("#nt").value,ts:e.ts||Date.now(),edited:editId?Date.now():null};
+  await db.doc("assess/"+id).set(o);await db.doc("beds/"+bed).set({iv:true,pid:o.pid,start:o.start,site:o.site});editId=null;dirty=false;done={bed,g:f.g,t:o.date+" "+o.time+" โดย "+o.nurse};draw();scrollTo(0,0)}catch(e){say("บันทึกไม่สำเร็จ: "+(e.message||e))}};
+  $("#cf").innerHTML=`<div class="warn"><b>ยืนยันบันทึก Grade ${f.g} — ${GR[f.g].n} ?</b><div class="row" style="margin-top:8px"><button class="p" id="yes">ยืนยัน</button><button id="no">ยกเลิก</button></div></div>`;$("#cf").scrollIntoView({block:"center"});$("#no").onclick=()=>$("#cf").innerHTML="";$("#yes").onclick=go}
+}
+function trend(h){const w=300,ht=90,mx=Math.max(4,...h.map(a=>a.grade)),p=h.map((a,i)=>[10+(h.length>1?i*(w-20)/(h.length-1):140),ht-10-a.grade/mx*(ht-20)]);
+ return`<svg viewBox="0 0 ${w} ${ht}" width="100%" height="${ht}"><polyline fill="none" stroke="#1478a8" stroke-width="2" points="${p.map(x=>x.join(",")).join(" ")}"/>${p.map((x,i)=>`<circle cx="${x[0]}" cy="${x[1]}" r="4" fill="#2bb99a"/><text x="${x[0]}" y="${x[1]-7}" font-size="10" text-anchor="middle" fill="currentColor">${h[i].grade}</text>`).join("")}</svg>`}
+function stats(){
+ const L=A.filter(inR),bs=bedList().filter(n=>B[n]?.iv),ev=new Set();let cd=0,ep=new Set();
+ const by={};L.forEach(a=>{(by[a.bed+"|"+a.start]=by[a.bed+"|"+a.start]||[]).push(a)});
+ Object.values(by).forEach(g=>{g.sort((x,y)=>x.date<y.date?-1:1);const d0=new Date(g[0].start),d1=new Date(g[g.length-1].date);cd+=Math.max(1,Math.round((d1-d0)/864e5)+1);if(g.some(a=>a.grade>=1))ep.add(g[0].bed+"|"+g[0].start)});
+ const lastB=bs.map(n=>last(n)).filter(Boolean);
+ return{L,lastB,cd,ep:ep.size,tot:L.length,epis:L.filter(a=>a.grade>=1).length}}
+function dash(m){
+ const s=stats(),ph=s.lastB.filter(a=>a.grade>=1).length,n=s.lastB.length,sev=s.lastB.filter(a=>a.grade>=3).length;
+ const gs={};s.lastB.forEach(a=>{const k="Grade "+a.grade;gs[k]=(gs[k]||0)+1});
+ const days={};s.L.forEach(a=>{(days[a.date]=days[a.date]||[]).push(a.grade)});const dk=Object.keys(days).sort();
+ const pct=n?(ph/n*100).toFixed(1):"-",inc=s.cd?(s.ep/s.cd*1000).toFixed(2):"-";
+ m.innerHTML=`<div class="card row noprint"><label style="margin:0">ช่วงวันที่</label><input type="date" id="f" value="${rng.f}" style="width:auto"><input type="date" id="t" value="${rng.t}" style="width:auto"><span class="mu">(ว่าง = ทั้งหมด)</span></div>${sum(bedList(),s.L)}
+ <div class="cards" style="margin-bottom:10px"><div class="card"><div class="mu">ผู้ป่วยที่พบระดับรุนแรง</div><div class="num">${sev}</div></div><div class="card"><div class="mu">จำนวนครั้งที่ประเมินทั้งหมด</div><div class="num">${s.tot}</div></div><div class="card"><div class="mu">ร้อยละผู้ป่วยที่พบ Phlebitis</div><div class="num">${pct}${n?"%":""}</div></div><div class="card"><div class="mu">อุบัติการณ์ /1,000 catheter-days</div><div class="num">${inc}</div></div></div>
+ <div class="card"><b>นิยามและตัวหาร</b><ul class="mu"><li>อัตราผู้ป่วยที่พบ = ผู้ป่วยที่การประเมินล่าสุดในช่วงเวลา ≥ Grade/คะแนน 1 (${ph}) ÷ ผู้ป่วยที่มี IV และได้รับการประเมินในช่วงเวลา (${n}) × 100</li><li>จำนวนครั้งที่พบ = การประเมินที่ระดับ ≥ 1 (${s.epis}) จาก ${s.tot} ครั้งที่ประเมิน (นับซ้ำได้ ไม่ใช่อัตราผู้ป่วย)</li><li>อุบัติการณ์ = จำนวน catheter ที่พบ Phlebitis ≥ 1 ครั้ง (${s.ep}) ÷ catheter-days (${s.cd}) × 1,000 โดย catheter-days นับจากวันเริ่มใส่ IV ถึงวันประเมินล่าสุดของแต่ละเส้น (รวมวันแรก) เฉพาะที่มีบันทึกในช่วงเวลา</li><li>นิยาม "พบ Phlebitis" ให้หน่วยงานยืนยันว่าใช้เกณฑ์ใด (เริ่มที่ระดับ 1 ตามค่าตั้งต้นของระบบ)</li></ul></div>
+ <div class="charts"><div class="card"><b>สัดส่วนพบ/ไม่พบ</b>${pie(ph,n-ph)}</div><div class="card"><b>จำนวนผู้ป่วยแต่ละระดับ</b>${bars(gs)}</div><div class="card"><b>แนวโน้มคะแนนเฉลี่ยรายวัน</b>${line(dk.map(d=>[d,days[d].reduce((a,b)=>a+b,0)/days[d].length]))}</div></div>
+ <div class="card sc"><b>สรุปรายเตียง</b><table><tr><th>เตียง</th><th>IV</th><th>ครั้งที่ประเมิน</th><th>ล่าสุด</th><th>วันที่</th></tr>${bedList().map(n=>{const a=last(n);return`<tr><td>${n}</td><td>${B[n]?.iv?"มี":"-"}</td><td>${A.filter(x=>x.bed==n&&inR(x)).length}</td><td>${a?"Grade "+a.grade:"-"}</td><td>${a?a.date:""}</td></tr>`}).join("")}</table></div>`;
+ ["f","t"].forEach(k=>$("#"+k).onchange=e=>{rng[k]=e.target.value;draw()})}
+function pie(a,b){const t=a+b;if(!t)return'<p class="mu">ยังไม่มีข้อมูล</p>';const r=50,c=2*Math.PI*r,x=a/t*c;return`<svg viewBox="0 0 220 120" width="100%"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#2fb56a" stroke-width="28"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#d93a3a" stroke-width="28" stroke-dasharray="${x} ${c}" transform="rotate(-90 60 60)"/><text x="125" y="50" font-size="12" fill="currentColor">■ พบ ${a}</text><text x="125" y="72" font-size="12" fill="currentColor">■ ไม่พบ ${b}</text></svg>`}
+function bars(g){const k=Object.keys(g).sort();if(!k.length)return'<p class="mu">ยังไม่มีข้อมูล</p>';const mx=Math.max(...k.map(x=>g[x]));return`<svg viewBox="0 0 ${k.length*50+20} 130" width="100%">${k.map((x,i)=>{const h=g[x]/mx*80;return`<rect x="${14+i*50}" y="${100-h}" width="32" height="${h}" fill="#1478a8"/><text x="${30+i*50}" y="${94-h}" font-size="11" text-anchor="middle" fill="currentColor">${g[x]}</text><text x="${30+i*50}" y="115" font-size="9" text-anchor="middle" fill="currentColor">${x.replace("Phlebitis Scale","")}</text>`}).join("")}</svg>`}
+function line(d){if(!d.length)return'<p class="mu">ยังไม่มีข้อมูล</p>';const mx=Math.max(1,...d.map(x=>x[1])),p=d.map((x,i)=>[20+(d.length>1?i*260/(d.length-1):130),100-x[1]/mx*80]);return`<svg viewBox="0 0 300 130" width="100%"><polyline fill="none" stroke="#2bb99a" stroke-width="2" points="${p.map(x=>x.join(",")).join(" ")}"/>${p.map((x,i)=>`<circle cx="${x[0]}" cy="${x[1]}" r="3" fill="#1478a8"/>${d.length<8||i%Math.ceil(d.length/6)==0?`<text x="${x[0]}" y="120" font-size="8" text-anchor="middle" fill="currentColor">${d[i][0].slice(5)}</text>`:""}`).join("")}</svg>`}
+function rep(m){
+ m.innerHTML=`<div class="card"><b>รายงานตามช่วงเวลา</b><div class="row" style="margin:8px 0">${[["วันนี้",0],["7 วัน",6],["30 วัน",29]].map(x=>`<button data-d="${x[1]}">${x[0]}</button>`).join("")}<button data-d="x">ทั้งหมด</button></div>
+ <div class="row"><input type="date" id="f" value="${rng.f}" style="width:auto"><input type="date" id="t" value="${rng.t}" style="width:auto"></div>
+ <p class="mu">พบข้อมูล ${A.filter(inR).length} รายการในช่วงที่เลือก</p><div class="row"><button class="p" id="xl">ส่งออกข้อมูล (วางใน Excel)</button><button class="p" id="pf">ส่งออก PDF</button><button id="bk1">สำรองข้อมูล</button></div><div id="bx"></div><label>นำเข้าข้อมูลสำรอง (วางข้อความที่สำรองไว้)</label><textarea id="ip" rows="3"></textarea><br><br><button id="im">นำเข้า</button></div>`;
+ m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const v=b.dataset.d;if(v=="x")rng={f:"",t:""};else{const d=new Date();rng.t=d.toLocaleDateString("sv");d.setDate(d.getDate()-v);rng.f=d.toLocaleDateString("sv")}draw()});
+ ["f","t"].forEach(k=>$("#"+k).onchange=e=>{rng[k]=e.target.value;draw()});
+ const box=t=>{$("#bx").innerHTML=`<textarea id="ta" rows="8" readonly>${esc(t)}</textarea><div class="mu">แตะในช่อง เลือกทั้งหมด คัดลอก แล้วนำไปวางใน Excel/Notepad</div>`;$("#ta").onclick=e=>e.target.select()};
+ $("#xl").onclick=()=>{const rows=[["เตียง","รหัสผู้ป่วย","วันที่","เวลา","เริ่ม IV","ตำแหน่ง","สารน้ำ/ยา","เกณฑ์","ระดับ","อาการ","หมายเหตุ","ผู้ประเมิน"]].concat(A.filter(inR).sort((a,b)=>a.bed-b.bed||a.ts-b.ts).map(a=>[a.bed,a.pid,a.date,a.time,a.start,a.site,a.fluid,"INS (แบบประเมินหน่วยงาน)",a.grade,sxTxt(a),a.note,a.nurse]));box(rows.map(r=>r.map(v=>String(v??"").replace(/[\t\r\n]/g," ")).join("\t")).join("\n"))};
+ $("#bk1").onclick=()=>box(JSON.stringify({A:LS("assess"),B:LS("beds")}));
+ $("#im").onclick=()=>{try{const d=JSON.parse($("#ip").value);[["assess","A"],["beds","B"]].forEach(k=>ST.set("phl:"+k[0],JSON.stringify({...LS(k[0]),...(d[k[1]]||{})})));db.emitAll();say("นำเข้าข้อมูลแล้ว")}catch(e){say("ข้อมูลนำเข้าไม่ถูกต้อง")}};
+ $("#pf").onclick=()=>{view="dash";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v=="dash"));draw();say("เปิดหน้าสรุปแล้ว บันทึกเป็น PDF ด้วยเมนู Export → PDF ของหน้านี้ (ถ้ามี) หรือถ่ายภาพหน้าจอ")}}
+function cfg(m){
+ m.innerHTML=`<div class="card"><b>เชื่อมต่อระบบกลาง (Google Sheets) เพื่อให้ทุกเครื่องเห็นข้อมูลร่วมกัน</b><p class="mu">วาง URL ของ Apps Script (ลงท้าย /exec) ใครมี URL นี้อ่านและเขียนข้อมูลได้ ใช้เฉพาะการทดลอง ห้ามกรอกข้อมูลที่ระบุตัวผู้ป่วยได้</p>
+ <input id="api" value="${esc(API_URL||ST.get("api")||"")}" placeholder="https://script.google.com/macros/s/.../exec">
+ <div class="chk"><input type="checkbox" id="upl"><span>ส่งข้อมูลที่มีในเครื่องนี้ขึ้นระบบกลางด้วย</span></div>
+ <div class="row"><button class="p" id="apis">บันทึกและเชื่อมต่อ</button><button id="apix">ยกเลิกการเชื่อมต่อ (ใช้ในเครื่อง)</button></div></div>
+ <div class="card"><b>เกณฑ์ที่ใช้ (ล็อก): INS 2016 ตามแบบประเมินของหน่วยงาน</b><p class="mu">ระบบเลือกระดับสูงสุดที่อาการใดอาการหนึ่งเข้าเกณฑ์ พยาบาลต้องยืนยันก่อนบันทึก และปรับระดับเองได้พร้อมระบุเหตุผล</p>
+ <div class="sc"><table><tr><th>ระดับ</th><th>ลักษณะอาการ</th><th>การจัดการ</th></tr>${GR.map((g,i)=>`<tr><td><b>Grade ${i}</b><br>${g.n}</td><td>${g.d}</td><td>${g.a.join("<br>")}</td></tr>`).join("")}</table></div></div>
+ <div class="card"><b>แนวทางการปฏิบัติ</b><ul>${PRAC.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+ $("#apis").onclick=async()=>{const loc={assess:LS("assess"),beds:LS("beds")};ST.set("api",$("#api").value.trim());if($("#upl").checked)for(const c of["assess","beds"])for(const id in loc[c])await db.doc(c+"/"+id).set(loc[c][id]);db.pull();say("บันทึกแล้ว กำลังเชื่อมต่อ…")};
+ $("#apix").onclick=()=>{ST.set("api","");$("#api").value="";db.pull();say("ยกเลิกการเชื่อมต่อแล้ว")}}
+
+init().catch(e=>{$("#app").innerHTML='<div class="card warn">เกิดข้อผิดพลาดในการเริ่มระบบ: '+esc(e.message||e)+"</div>"});
+</script></body></html>
